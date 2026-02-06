@@ -1,19 +1,32 @@
 import { useState } from "react";
+import { useAuth } from "../contexts/authentication";
+import { useNavigate } from "react-router-dom";
 
 function LoginPage() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-
-  const handleSubmit = (event) => {
+  const [error, setError] = useState("");
+  const { login } = useAuth();
+  const navigate = useNavigate();
+  const handleSubmit = async (event) => {
     event.preventDefault();
     // 🐨 Todo: Exercise #4
     //  นำ Function `login` ใน AuthContext มา Execute ใน Event Handler ตรงนี้
+    try{
+      const response = await login(username, password);
+      if(response) {
+        navigate("/");
+      }
+    } catch (error) {
+      setError(error.message || "Login failed")
+    }
   };
 
   return (
     <div className="login-form-container">
       <form className="login-form" onSubmit={handleSubmit}>
         <h1>Login Page</h1>
+        {error && <div style={{ color: "red", marginBottom: "10px" }}>{error}</div>}
         <div className="input-container">
           <label>
             Username

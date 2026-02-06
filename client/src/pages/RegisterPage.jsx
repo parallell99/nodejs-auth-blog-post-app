@@ -1,21 +1,37 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../contexts/authentication";
 
 function RegisterPage() {
   const [username, setUsername] = useState("");
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [password, setPassword] = useState("");
-
-  const handleSubmit = (event) => {
+  const [error, setError] = useState("");
+  const { register } = useAuth();
+  const navigate = useNavigate();
+  
+  const handleSubmit = async (event) => {
     event.preventDefault();
+    setError(""); // Clear previous errors
     // 🐨 Todo: Exercise #2
     // นำ Function `register` ใน AuthContext มา Execute ใน Event Handler ตรงนี้
+    try {
+      const response = await register(username, password, firstName, lastName);
+      if (response) {
+        navigate("/login");
+      }
+    } catch (error) {
+      setError(error.message || "Registration failed");
+      console.error("Registration failed:", error);
+    }
   };
 
   return (
     <div className="register-form-container">
       <form className="register-form" onSubmit={handleSubmit}>
         <h1>Register Form</h1>
+        {error && <div style={{ color: "red", marginBottom: "10px" }}>{error}</div>}
         <div className="input-container">
           <label>
             Username
