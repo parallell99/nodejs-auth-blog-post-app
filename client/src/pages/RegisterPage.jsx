@@ -1,4 +1,6 @@
+import axios from "axios";
 import { useState } from "react";
+import { useAuth } from "../contexts/authentication.jsx";
 
 function RegisterPage() {
   const [username, setUsername] = useState("");
@@ -6,10 +8,20 @@ function RegisterPage() {
   const [lastName, setLastName] = useState("");
   const [password, setPassword] = useState("");
 
-  const handleSubmit = (event) => {
+  const { register } = useAuth();
+
+  const handleSubmit = async (event) => {
     event.preventDefault();
     // 🐨 Todo: Exercise #2
     // นำ Function `register` ใน AuthContext มา Execute ใน Event Handler ตรงนี้
+    const data = {
+      username,
+      password,
+      firstName,
+      lastName,
+    };
+    await axios.post("http://localhost:4000/auth/register", data);
+    register("/login");
   };
 
   return (
