@@ -7,7 +7,7 @@ import getPublishedDate from "../utils/getPublishedDate";
 
 function HomePage() {
   const navigate = useNavigate();
-  const { logout } = useContext(AuthContext);
+  const { logout } = useAuth();
   const [page, setPage] = useState(1);
   const [status, setStatus] = useState("");
   const [keywords, setKeywords] = useState("");
